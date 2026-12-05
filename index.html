@@ -189,3 +189,51 @@ canvas{width:100%;height:auto;display:block}
   <div class="wrap topin">
     <a class="logo" href="#top"><span class="mk">₹</span>InvestKit</a>
     <nav class="topnav">
+      <a href="#goals">Goals</a><a href="#calc">Calculator</a><a href="#funds">Funds</a><a href="#quiz">Risk check</a><a href="#mysips">My SIPs</a><a href="#guides">Guides</a>
+    </nav>
+    <span class="scorepill" id="topPill">Start with <b>₹500</b></span>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <img src="investkit-hero.webp" alt="Laptop showing a rising investment chart, a notebook of savings goals, rupee coins and a brass piggy bank in golden light" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22420%22><rect width=%221200%22 height=%22420%22 fill=%22%23d9a441%22/><text x=%22600%22 y=%22220%22 font-family=%22Georgia%22 font-size=%2242%22 fill=%22%23fff%22 text-anchor=%22middle%22>InvestKit</text></svg>'">
+    <div class="shade"></div>
+    <div class="copy">
+      <div class="kicker">Mutual funds · SIP · Plain words</div>
+      <h1>Small money, started early, beats big money started late.</h1>
+      <p>Pick a goal, see the monthly SIP it needs, and learn what waiting five years really costs. No account, no jargon, no advice — just honest maths.</p>
+      <div class="cta-row">
+        <a class="btn gold" href="#goals">Plan my first goal</a>
+        <a class="btn ghost" href="#calc">Open the SIP calculator</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" role="note" aria-label="Market context, 5 December 2026">
+    <div><div class="t">RBI repo rate</div><div class="v">6.00%</div><div class="s">hiked 50 bps · 4 Dec 2026</div></div>
+    <div><div class="t">FDs pay about</div><div class="v">~7%</div><div class="s">1-year, indicative</div></div>
+    <div><div class="t">Inflation (CPI)</div><div class="v">~5.3%</div><div class="s">so cash barely grows</div></div>
+    <div><div class="t">A ₹500 SIP can start</div><div class="v">Today</div><div class="s">most funds, ₹500 minimum</div></div>
+  </div>
+
+  <section id="goals">
+    <div class="sec-kicker"><span class="n">01</span> · Goal planner</div>
+    <h2 class="sec">What are you saving for?</h2>
+    <p class="sec-sub">Pick a goal and a date. InvestKit works out the monthly SIP at an assumed 12% a year — the long-run ballpark for Indian equity funds. Change the return and watch the number move.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="chips" id="goalChips"></div>
+        <label class="fl" for="goalTarget">Target amount (₹)</label>
+        <input type="number" id="goalTarget" min="1000" step="1000" value="150000">
+        <label class="fl" for="goalYears">Years to reach it: <span class="range-val" id="goalYearsVal">2 yrs</span></label>
+        <input type="range" id="goalYears" min="1" max="15" step="1" value="2">
+        <label class="fl" for="goalReturn">Assumed return: <span class="range-val" id="goalReturnVal">12% a year</span></label>
+        <input type="range" id="goalReturn" min="6" max="15" step="1" value="12">
+        <p class="hint">Returns are an assumption, not a promise. Markets fall as well as rise — the 12% figure is a long-run average, not a guarantee.</p>
+      </div>
+      <div class="card">
+        <div class="pill amber" id="goalNamePill">Emergency fund</div>
+        <div class="big" style="margin-top:12px"><span id="goalSip">₹5,506</span> <small>/ month</small></div>
+        <p class="hint" id="goalSipLine">to reach ₹1,50,000 in 2 years at 12% a year.</p>
+        <div class="stat-row">

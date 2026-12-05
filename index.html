@@ -560,3 +560,73 @@ function renderGoal(){
 $('#goalTarget').addEventListener('input',function(){state.goalTarget=clamp(+this.value||0,1000,100000000);save();renderGoal()});
 $('#goalYears').addEventListener('input',function(){state.goalYears=+this.value;save();renderGoal()});
 $('#goalReturn').addEventListener('input',function(){state.goalReturn=+this.value;save();renderGoal()});
+$('#goalAddSip').addEventListener('click',function(){
+ var g=GOALS[state.goalIdx];
+ var months=state.goalYears*12;
+ var p=Math.round(sipNeeded(state.goalTarget,months,state.goalReturn));
+ state.sips.push({name:g.name+' SIP',amt:p,start:todayStr(),sample:false});
+ save();renderBook();toast('Added '+g.name+' SIP — '+fmt(p)+'/month');safeScroll($('#mysips'));
+});
+/* ---------- SIP calculator ---------- */
+function donut(svg,parts){
+ var total=parts.reduce(function(a,p){return a+p.v},0)||1;
+ var r=58,cx=75,cy=75,off=25,acc=0;
+ var html='';
+ parts.forEach(function(p){
+  var frac=p.v/total;
+  var len=frac*2*Math.PI*r;
+  var dash=frac===1?('0 '+(2*Math.PI*r)):((len-3)+' '+(2*Math.PI*r-len+3));
+  html+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+p.c+'" stroke-width="22" stroke-dasharray="'+dash+'" stroke-dashoffset="'+(-acc*2*Math.PI*r+off)+'" transform="rotate(-90 '+cx+' '+cy+')"/>';
+  acc+=frac;
+ });
+ html+='<text x="75" y="70" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="19" font-weight="700" fill="#2a1f16">'+(parts[0].label||'')+'</text>';
+ html+='<text x="75" y="90" text-anchor="middle" font-size="11" fill="#8a7663">'+(parts[0].sub||'')+'</text>';
+ svg.innerHTML=html;
+}
+function renderCalc(){
+ var p=state.sipAmt,years=state.sipYears,ret=state.sipReturn;
+ $('#sipYearsVal').textContent=years+(years===1?' yr':' yrs');
+ $('#sipReturnVal').textContent=ret+'% a year';
+ var months=years*12;
+ var base=sipFV(p,months,ret);
+ var stepped=state.sipStepup?stepupFV(p,years,ret,10):base;
+ var invested=p*months;
+ var total=state.sipStepup?stepped:base;
+ $('#sipTotal').textContent=fmt(total);
+ $('#sipInvLeg').textContent=fmt(invested);
+ $('#sipGainLeg').textContent=fmt(total-invested);
+ $('#sipStepLeg').textContent=fmt(state.sipStepup?(Math.round(stepped)-Math.round(base)):0);
+ $('#sipNoStep').textContent=fmt(base);
+ $('#sipWithStep').textContent=fmt(stepupFV(p,years,ret,10));
+ var fdMonthly=0.07/12,fdFV=0;
+ for(var m=0;m<months;m++){fdFV=(fdFV+p)*(1+fdMonthly)}
+ $('#sipFd').textContent=fmt(fdFV);
+ var gainPart=Math.max(0,total-invested);
+ donut($('#sipDonut'),[
+  {v:invested,c:'#b07d3c',label:Math.round(total/1000)+'k',sub:'projected'},
+  {v:gainPart,c:'#e8a33d',label:'',sub:''}
+ ]);
+ /* waiting chart */
+ var now15=sipFV(5000,180,12),late10=sipFV(5000,120,12);
+ $('#waitNow').textContent=fmt(now15);
+ $('#waitLate').textContent=fmt(late10);
+ $('#waitGap').textContent=fmt(now15-late10);
+ drawWaitChart();
+}
+function drawWaitChart(){
+ var cv=$('#waitChart');if(!cv)return;
+ var ctx=null;try{ctx=cv.getContext('2d')}catch(e){ctx=null}
+ if(!ctx)return;
+ var W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+ var max=sipFV(5000,180,12)*1.05;
+ function y(v){return H-34-(v/max)*(H-64)}
+ function x(m){return 46+(m/180)*(W-66)}
+ ctx.strokeStyle='#e5d5bd';ctx.lineWidth=1;
+ for(var g=0;g<=4;g++){var gy=30+g*(H-64)/4;ctx.beginPath();ctx.moveTo(46,gy);ctx.lineTo(W-20,gy);ctx.stroke()}
+ ctx.fillStyle='#8a7663';ctx.font='12px Inter, sans-serif';
+ ctx.fillText('₹25L',6,y(2500000)+4);ctx.fillText('₹12.5L',6,y(1250000)+4);ctx.fillText('₹0',6,H-30);
+ ctx.fillText('Now',46,H-12);ctx.fillText('5 yrs',x(60)-8,H-12);ctx.fillText('10 yrs',x(120)-10,H-12);ctx.fillText('15 yrs',x(180)-14,H-12);
+ function line(months,color,fill){
+  ctx.beginPath();ctx.moveTo(x(0),y(0));
+  for(var m=1;m<=months;m++){ctx.lineTo(x(m),y(sipFV(5000,m,12)))}
+  ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();

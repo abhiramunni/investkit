@@ -679,3 +679,50 @@ function renderFunds(){
 /* ---------- quiz ---------- */
 var quizCur=0;
 function renderQuiz(){
+ $all('#quizDots i').forEach(function(d,i){d.classList.toggle('on',i<=quizCur)});
+ var q=QUIZ[quizCur];
+ $('#quizQ').textContent='Q'+(quizCur+1)+' of 5 — '+q.q;
+ $('#quizOpts').innerHTML=q.opts.map(function(o,i){return '<button type="button" class="qopt'+(state.quizAns[quizCur]===i?' sel':'')+'" data-i="'+i+'">'+esc(o)+'</button>'}).join('');
+ $all('#quizOpts .qopt').forEach(function(b){b.addEventListener('click',function(){state.quizAns[quizCur]=+b.getAttribute('data-i');save();renderQuiz()})});
+ $('#quizNext').textContent=quizCur===4?'See my profile':'Next';
+ renderQuizResult();
+}
+function renderQuizResult(){
+ var answered=state.quizAns.filter(function(a){return a!==null}).length;
+ if(answered<5){
+  $('#quizProfile').textContent=answered+' of 5 answered';
+  $('#quizProfileLine').textContent='Answer all five questions for your profile and suggested mix.';
+  $('#quizMix').innerHTML='';
+  return;
+ }
+ var score=state.quizAns.reduce(function(s,a,i){return s+QUIZ[i].pts[a]},0);
+ var prof,mix,line;
+ if(score<=4){prof='Cautious saver';mix=[['Equity funds',30],['Debt / liquid funds',60],['Gold / cash',10]];line='You value sleep over speed. Start mostly in debt and liquid funds, with a small equity SIP to learn the ropes.'}
+ else if(score<=8){prof='Balanced builder';mix=[['Equity funds',60],['Debt / liquid funds',30],['Gold / cash',10]];line='You can handle some dips for better growth. A 60:30:10 split is the classic balanced starting point.'}
+ else if(score<=11){prof='Confident grower';mix=[['Equity funds',80],['Debt / liquid funds',15],['Gold / cash',5]];line='You have time and a steady stomach. Most of your money works in equity, with a small cushion for calm.'}
+ else{prof='Long-haul investor';mix=[['Equity funds',90],['Debt / liquid funds',10],['Gold / cash',0]];line='You are investing for 7+ years and can ride out falls. Keep it simple: mostly equity, a little debt, no panic.'}
+ $('#quizProfile').textContent=prof+' · '+score+'/15';
+ $('#quizProfileLine').textContent=line;
+ $('#quizMix').innerHTML=mix.map(function(m){
+  return '<div class="bar-row"><span>'+esc(m[0])+'</span><span>'+m[1]+'%</span></div><div class="bar-track"><i style="width:'+m[1]+'%""></i></div>'
+ }).join('');
+}
+$('#quizNext').addEventListener('click',function(){
+ if(state.quizAns[quizCur]===null){toast('Pick an answer first');return}
+ if(quizCur<4){quizCur++;renderQuiz()}else{renderQuizResult();safeScroll($('#quizResult'))}
+});
+$('#quizRestart').addEventListener('click',function(){state.quizAns=[null,null,null,null,null];quizCur=0;save();renderQuiz();toast('Risk check restarted')});
+/* ---------- starter plan ---------- */
+var START_FUNDS=[
+ {name:'Nifty 50 Index Fund',why:'The steady core — buys India’s 50 biggest companies.',color:'#b07d3c'},
+ {name:'Flexi-cap Fund',why:'The all-rounder — a manager shifts between big, mid and small companies.',color:'#e8a33d'},
+ {name:'Liquid Fund',why:'The calm corner — parks money safely, earns a little more than a savings account.',color:'#c05b2e'}
+];
+function renderStarter(){
+ var amt=state.startAmt,mix=state.startMix;
+ $('#startSliders').innerHTML=START_FUNDS.map(function(f,i){
+  return '<label class="fl" for="mix'+i+'">'+esc(f.name)+' — <span class="range-val" id="mixVal'+i+'">'+mix[i]+'%</span></label>'
+  +'<input type="range" id="mix'+i+'" min="0" max="100" step="5" value="'+mix[i]+'">';
+ }).join('');
+ START_FUNDS.forEach(function(f,i){
+  $('#mix'+i).addEventListener('input',function(){

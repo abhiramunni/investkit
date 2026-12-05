@@ -384,3 +384,56 @@ canvas{width:100%;height:auto;display:block}
   <section id="mysips">
     <div class="sec-kicker"><span class="n">07</span> · My SIPs</div>
     <h2 class="sec">Your SIP book.</h2>
+    <p class="sec-sub">Log the SIPs you actually run. The book totals them and projects the whole book at 12% over your horizon.</p>
+    <div class="card">
+      <div class="stat-row" style="margin-top:0">
+        <div class="stat"><div class="l">SIPs running</div><div class="v" id="bookCount">2</div></div>
+        <div class="stat"><div class="l">Total / month</div><div class="v" id="bookMonthly">₹3,500</div></div>
+        <div class="stat"><div class="l">Projected in 10 yrs</div><div class="v" id="bookProj">₹8,13,187</div></div>
+      </div>
+      <div style="overflow-x:auto;margin-top:14px">
+        <table>
+          <thead><tr><th>Fund / SIP</th><th>Monthly</th><th>Started</th><th>Months in</th><th></th></tr></thead>
+          <tbody id="bookRows"></tbody>
+        </table>
+      </div>
+      <div class="grid2" style="margin-top:18px">
+        <div>
+          <label class="fl" for="newSipName">Fund or SIP name</label>
+          <input type="text" id="newSipName" placeholder="e.g. Nifty 50 Index Fund">
+          <label class="fl" for="newSipAmt">Monthly amount (₹)</label>
+          <input type="number" id="newSipAmt" min="100" step="100" placeholder="2000">
+        </div>
+        <div>
+          <label class="fl" for="newSipDate">Start date</label>
+          <input type="date" id="newSipDate" value="2026-12-05">
+          <label class="fl" for="bookYears">Project over: <span class="range-val" id="bookYearsVal">10 yrs</span></label>
+          <input type="range" id="bookYears" min="1" max="30" step="1" value="10">
+          <button class="btn gold" id="addSipBtn" type="button" style="margin-top:18px">Add SIP</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guides">
+    <div class="sec-kicker"><span class="n">08</span> · Plain-words guides</div>
+    <h2 class="sec">Six things worth knowing before you start.</h2>
+    <p class="sec-sub">Each one takes a minute. No jargon, no sales pitch.</p>
+    <div class="grid2" id="guideGrid"></div>
+  </section>
+
+  <section id="settings">
+    <div class="sec-kicker"><span class="n">09</span> · Your data</div>
+    <h2 class="sec">Everything lives on your device.</h2>
+    <p class="sec-sub">No account, no server. Your goals, SIPs and quiz answers are saved in this browser only.</p>
+    <div class="card" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="btn dark" id="copySummary" type="button">Copy my plan summary</button>
+      <button class="btn line" id="removeSamples" type="button">Remove sample SIPs</button>
+      <button class="btn line" id="replayTour" type="button">Replay quick tour</button>
+      <button class="btn danger" id="eraseAll" type="button">Erase everything</button>
+      <span class="hint" id="eraseHint">Erase asks twice — nothing is deleted by accident.</span>
+    </div>
+  </section>
+
+  <footer>
+    <div class="disc"><b>Honest note:</b> InvestKit is a learning calculator, not investment advice. All returns shown are assumptions (6–15% a year) for illustration — mutual funds are subject to market risks, and past performance does not guarantee future returns. Fund names in samples are generic types, not recommendations. Read all scheme-related documents carefully before investing. Figures verified 5 Dec 2026: RBI repo 6.00% (hiked 50 bps, 4 Dec 2026); 1-year FDs around 7% (indicative); CPI inflation about 5.3%.</div>

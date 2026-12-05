@@ -332,3 +332,55 @@ canvas{width:100%;height:auto;display:block}
 
   <section id="quiz">
     <div class="sec-kicker"><span class="n">05</span> · Risk check</div>
+    <h2 class="sec">How much wobble can you live with?</h2>
+    <p class="sec-sub">Five honest questions. Your answers suggest a mix — equity for growth, debt for calm — and a starting SIP split.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="quiz-dots" id="quizDots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <h3 id="quizQ" style="font-size:21px">If your ₹1,00,000 investment fell to ₹85,000 in a bad month, you would…</h3>
+        <div id="quizOpts"></div>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <button class="btn dark" id="quizNext" type="button">Next</button>
+          <button class="btn line" id="quizRestart" type="button">Restart</button>
+        </div>
+      </div>
+      <div class="card" id="quizResult">
+        <div class="pill grey">Your profile</div>
+        <div class="big" style="margin-top:10px" id="quizProfile">Answer all 5</div>
+        <p class="hint" id="quizProfileLine">Your suggested mix will appear here.</p>
+        <div id="quizMix" style="margin-top:14px"></div>
+        <p class="hint" id="quizNote">A profile is a starting point, not a prescription. Your mix can change as life changes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="starter">
+    <div class="sec-kicker"><span class="n">06</span> · Starter plan</div>
+    <h2 class="sec">Start with ₹500. Literally.</h2>
+    <p class="sec-sub">A simple three-fund starter for a first-timer. Move the sliders — the total stays honest, and the plan tells you what each fund is for.</p>
+    <div class="grid2">
+      <div class="card">
+        <label class="fl" for="startAmt">Monthly amount (₹)</label>
+        <input type="number" id="startAmt" min="500" step="500" value="2000">
+        <div id="startSliders"></div>
+        <div class="kv" style="margin-top:10px"><span>Total allocated</span><b id="startTotal">₹2,000 / mo</b></div>
+        <p class="hint">Percentages must add to 100%. The sliders rebalance the others as you move one.</p>
+      </div>
+      <div class="card">
+        <div class="pill green">Your starter portfolio</div>
+        <div id="startList" style="margin-top:12px"></div>
+        <div class="kv" style="margin-top:10px"><span>Projected in 10 yrs at 12%</span><b id="startProj">₹4,64,678</b></div>
+        <p class="hint">Projection treats the whole ₹2,000 as one SIP at 12%. Real funds will differ — that is normal.</p>
+        <button class="btn dark" id="startAddSip" type="button" style="margin-top:12px">Add this plan to My SIPs</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <img src="investkit-flatlay.webp" alt="Rupee coins in a rising staircase, a calculator, a handwritten monthly budget notebook and filter coffee" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22300%22><rect width=%221200%22 height=%22300%22 fill=%22%23b07d3c%22/><text x=%22600%22 y=%22160%22 font-family=%22Georgia%22 font-size=%2236%22 fill=%22%23fff%22 text-anchor=%22middle%22>The boring part is the powerful part.</text></svg>'">
+    <div class="cap"><h3>The boring part is the powerful part.</h3><p>Same amount, same day, every month. That is the whole secret — everything else is noise.</p></div>
+  </div>
+
+  <section id="mysips">
+    <div class="sec-kicker"><span class="n">07</span> · My SIPs</div>
+    <h2 class="sec">Your SIP book.</h2>

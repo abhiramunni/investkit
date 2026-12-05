@@ -477,3 +477,44 @@ var FUNDS=[
  {name:'Large-cap fund',ret:11,risk:3,horizon:'5+ years',desc:'Only the biggest, steadiest companies. Slower in booms, calmer in crashes.',range:'10–12% a year, long run'},
  {name:'ELSS (tax saver)',ret:12,risk:4,horizon:'3+ years',desc:'Saves tax under 80C (up to ₹1.5 lakh a year) but locks your money for 3 years. Shortest lock-in of any tax saver.',range:'11–13% a year, long run'},
  {name:'Liquid / debt fund',ret:7,risk:1,horizon:'Weeks–1 year',desc:'Parks money safely for a near goal — better than a savings account, steadier than equity.',range:'6–7.5% a year'},
+ {name:'Mid-cap fund',ret:13,risk:5,horizon:'7+ years',desc:'Mid-sized companies with room to grow — and room to fall. Only for money you will not need soon.',range:'12–15% a year, long run'}
+];
+var QUIZ=[
+ {q:'If your ₹1,00,000 investment fell to ₹85,000 in a bad month, you would…',opts:['Sell everything at once','Sell some, keep some','Hold and wait it out','Buy more while it is cheap'],pts:[0,1,2,3]},
+ {q:'When do you need this money back?',opts:['Within 1 year','In 1–3 years','In 3–7 years','After 7 years'],pts:[0,1,2,3]},
+ {q:'How steady is your monthly income?',opts:['Unsteady — varies a lot','Mostly steady','Steady, with savings','Steady, and I save a lot'],pts:[0,1,2,3]},
+ {q:'How much of your savings could you put in the market?',opts:['Almost none — I need it safe','A small part','About half','Most of it'],pts:[0,1,2,3]},
+ {q:'What matters more to you?',opts:['Never losing money','Small, steady growth','Good growth, some dips','Maximum growth, I can wait'],pts:[0,1,2,3]}
+];
+var GUIDES=[
+ {t:'SIP vs FD',b:'An FD promises a fixed rate and never falls. A SIP can fall, but over 10+ years Indian equity funds have usually beaten FDs. Keep near-term money in FDs; give long-term money to SIPs.'},
+ {t:'Direct vs regular plans',b:'Direct plans skip the distributor commission, so the expense ratio is lower (often by ~1% a year) and more of your money stays invested. Regular plans pay an agent. For a first SIP, direct is the cheaper default.'},
+ {t:'What is an expense ratio?',b:'The yearly fee a fund charges, shown as a %. Index funds charge about 0.1–0.3%; active funds 1–2%. Over 20 years, a 1% higher fee can eat lakhs. Check it before you pick.'},
+ {t:'ELSS and the 3-year lock-in',b:'ELSS saves tax under section 80C, but every SIP instalment is locked for 3 years from its own date. Do not put emergency money here.'},
+ {t:'Can I stop or pause a SIP?',b:'Yes — pause or stop anytime, free, from the fund app. Stopping in a crash locks in the loss; pausing for a genuine cash crunch is fine. Restarting matters more than never stopping.'},
+ {t:'What to do when markets fall',b:'Nothing, usually. A fall means your next SIP buys more units for the same money. Falls are when SIPs earn their keep. Only act if your goal date itself has moved closer.'}
+];
+function seed(){return {
+ samples:true,
+ goalIdx:0,goalTarget:150000,goalYears:2,goalReturn:12,
+ sipAmt:5000,sipYears:10,sipReturn:12,sipStepup:false,
+ cmpTotal:600000,cmpYears:10,cmpReturn:12,
+ quizAns:[null,null,null,null,null],
+ startAmt:2000,startMix:[50,30,20],
+ sips:[
+  {name:'Nifty 50 Index Fund',amt:2000,start:'2026-01-05',sample:true},
+  {name:'Flexi-cap Fund',amt:1500,start:'2026-03-05',sample:true}
+ ],
+ bookYears:10,seenCoach:false
+}}
+var state;
+try{state=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){state=seed()}
+if(!state.sips)state=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+/* ---------- intro ---------- */
+var intro=$('#intro');
+function hideIntro(){if(intro.classList.contains('hide'))return;intro.classList.add('hide');if(!state.seenCoach){showCoach()} }
+var introTimer=setTimeout(hideIntro,3800);
+try{if(localStorage.getItem(KEY+'-visited')){clearTimeout(introTimer);introTimer=setTimeout(hideIntro,900)}}catch(e){}
+try{localStorage.setItem(KEY+'-visited','1')}catch(e){}
+$('#introSkip').addEventListener('click',function(){clearTimeout(introTimer);hideIntro()});

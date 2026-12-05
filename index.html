@@ -787,3 +787,43 @@ $('#copySummary').addEventListener('click',function(){
  var g=GOALS[state.goalIdx];
  var total=state.sips.reduce(function(s,x){return s+x.amt},0);
  var txt='My InvestKit plan — '+todayStr()+'\n'
+ +'Goal: '+g.name+' — '+fmt(state.goalTarget)+' in '+state.goalYears+' yrs at '+state.goalReturn+'% → '+fmt(sipNeeded(state.goalTarget,state.goalYears*12,state.goalReturn))+'/month\n'
+ +'My SIPs: '+state.sips.length+' running, '+fmt(total)+'/month\n'
+ +'SIP calculator: '+fmt(state.sipAmt)+'/mo for '+state.sipYears+' yrs at '+state.sipReturn+'% → '+fmt(sipFV(state.sipAmt,state.sipYears*12,state.sipReturn))+'\n'
+ +'Waiting 5 years on a ₹5,000 SIP costs about '+fmt(sipFV(5000,180,12)-sipFV(5000,120,12))+' over 15 years.\n'
+ +'Built with InvestKit — returns are assumptions, not promises.';
+ function done(){toast('Plan summary copied')}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallbackCopy(txt);done()})}else{fallbackCopy(txt);done()}
+});
+function fallbackCopy(txt){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);try{ta.select();document.execCommand('copy')}catch(e){}document.body.removeChild(ta)}
+$('#removeSamples').addEventListener('click',function(){
+ var n=state.sips.filter(function(x){return x.sample}).length;
+ state.sips=state.sips.filter(function(x){return!x.sample});
+ state.samples=false;save();renderBook();toast(n?n+' sample SIP(s) removed':'No sample SIPs left');
+});
+var eraseArm=false,eraseTimer=null;
+$('#eraseAll').addEventListener('click',function(){
+ if(!eraseArm){eraseArm=true;$('#eraseHint').textContent='Tap Erase everything again to confirm — this clears goals, SIPs and quiz answers.';eraseTimer=setTimeout(function(){eraseArm=false;$('#eraseHint').textContent='Erase asks twice — nothing is deleted by accident.'},4000);return}
+ clearTimeout(eraseTimer);eraseArm=false;
+ try{localStorage.removeItem(KEY)}catch(e){}
+ state=seed();save();
+ $('#goalTarget').value=state.goalTarget;$('#goalYears').value=state.goalYears;$('#goalReturn').value=state.goalReturn;
+ $('#sipAmt').value=state.sipAmt;$('#sipYears').value=state.sipYears;$('#sipReturn').value=state.sipReturn;$('#sipStepup').checked=false;
+ $('#cmpTotal').value=state.cmpTotal;$('#cmpYears').value=state.cmpYears;$('#cmpReturn').value=state.cmpReturn;
+ $('#startAmt').value=state.startAmt;$('#bookYears').value=state.bookYears;$('#newSipDate').value=todayStr();
+ renderAll();toast('Everything erased — fresh start');
+});
+/* ---------- boot ---------- */
+function renderAll(){
+ renderGoalChips();renderGoal();renderCalc();renderCompare();renderFunds();renderQuiz();renderStarter();renderBook();renderGuides();
+ $('#goalTarget').value=state.goalTarget;$('#goalYears').value=state.goalYears;$('#goalReturn').value=state.goalReturn;
+ $('#sipAmt').value=state.sipAmt;$('#sipYears').value=state.sipYears;$('#sipReturn').value=state.sipReturn;$('#sipStepup').checked=!!state.sipStepup;
+ $('#cmpTotal').value=state.cmpTotal;$('#cmpYears').value=state.cmpYears;$('#cmpReturn').value=state.cmpReturn;
+ $('#startAmt').value=state.startAmt;$('#bookYears').value=state.bookYears;$('#newSipDate').value=todayStr();
+}
+renderAll();
+window.InvestKit={state:state,sipFV:sipFV,sipNeeded:sipNeeded,lumpFV:lumpFV,stepupFV:stepupFV,monthsBetween:monthsBetween,GOALS:GOALS,FUNDS:FUNDS};
+})();
+</script>
+</body>
+</html>

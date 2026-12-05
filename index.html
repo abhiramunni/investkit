@@ -129,3 +129,63 @@ th{text-align:left;font-size:12px;letter-spacing:1px;text-transform:uppercase;co
 td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 tr:last-child td{border-bottom:none}
 /* guides */
+.guide{border-left:4px solid var(--gold);background:var(--card);border-radius:0 16px 16px 0;padding:18px 20px;box-shadow:var(--shadow)}
+.guide h3{font-size:18px;margin-bottom:4px}
+.guide p{color:var(--ink2);font-size:14.5px}
+/* photo band */
+.band{margin:40px 0 0;border-radius:26px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.band img{width:100%;height:300px;object-fit:cover;animation:kb 30s ease-in-out infinite alternate}
+.band .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 30px;background:linear-gradient(0deg,rgba(20,12,4,.72),transparent);color:#fff}
+.band .cap h3{font-size:24px}
+.band .cap p{opacity:.9;font-size:15px}
+/* coach */
+#coach{position:fixed;inset:0;z-index:150;background:rgba(20,12,4,.55);display:none;align-items:flex-end;justify-content:center;padding:20px}
+#coach.show{display:flex}
+.coach-card{background:var(--card);border-radius:22px;max-width:480px;width:100%;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:fadeUp .4s both}
+.coach-card h3{font-size:23px;margin-bottom:6px}
+.coach-card p{color:var(--ink2)}
+.coach-card .row{display:flex;gap:10px;margin-top:18px}
+.coach-dots{display:flex;gap:6px;margin-top:16px}
+.coach-dots i{width:22px;height:6px;border-radius:99px;background:var(--line)}
+.coach-dots i.on{background:var(--bronze)}
+/* toast */
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#2a1f16;color:#f6d488;padding:12px 22px;border-radius:99px;font-size:14px;font-weight:600;z-index:180;opacity:0;transition:all .35s;box-shadow:0 12px 30px rgba(0,0,0,.3);pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+footer{margin:50px 0 30px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+footer .disc{background:#f3e8d3;border-radius:14px;padding:16px 18px;margin-bottom:16px;color:var(--ink2)}
+.bar-row{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--ink2);margin:4px 0}
+.bar-track{height:10px;background:var(--paper2);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.bar-track i{display:block;height:100%;background:linear-gradient(90deg,#d9a441,#c05b2e);border-radius:99px}
+canvas{width:100%;height:auto;display:block}
+.note{background:#fdf6e3;border:1px solid #ecd9a8;border-radius:14px;padding:14px 16px;font-size:14px;color:#6b4d16;margin-top:14px}
+.note b{color:#4a3208}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.kv:last-child{border-bottom:none}
+.kv b{font-family:'Fraunces',serif}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="InvestKit intro">
+  <div class="coin">₹</div>
+  <h1>InvestKit</h1>
+  <p>Your first ₹500 SIP, planned like a pro.</p>
+  <div class="bar"><i></i></div>
+  <button class="skip" id="introSkip" type="button">Tap to skip</button>
+</div>
+
+<div id="coach" role="dialog" aria-label="Quick tour">
+  <div class="coach-card">
+    <h3 id="coachTitle">Welcome to InvestKit</h3>
+    <p id="coachText">Three quick stops, then the desk is yours.</p>
+    <div class="row">
+      <button class="btn dark" id="coachNext" type="button">Next</button>
+      <button class="btn line" id="coachSkip" type="button">Skip tour</button>
+    </div>
+    <div class="coach-dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="logo" href="#top"><span class="mk">₹</span>InvestKit</a>
+    <nav class="topnav">

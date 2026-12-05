@@ -798,7 +798,7 @@ $('#copySummary').addEventListener('click',function(){
 function fallbackCopy(txt){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);try{ta.select();document.execCommand('copy')}catch(e){}document.body.removeChild(ta)}
 $('#removeSamples').addEventListener('click',function(){
  var n=state.sips.filter(function(x){return x.sample}).length;
- state.sips=state.sips.filter(function(x){return!x.sample});
+ state.sips=state.sips.filter(function(x){return !x.sample});
  state.samples=false;save();renderBook();toast(n?n+' sample SIP(s) removed':'No sample SIPs left');
 });
 var eraseArm=false,eraseTimer=null;

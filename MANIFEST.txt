@@ -1,0 +1,18 @@
+InvestKit — Your First ₹500 SIP, Planned Like a Pro
+Live: https://abhiramunni.github.io/investkit/
+Repo: https://github.com/abhiramunni/investkit
+
+Files
+- index.html — the app (published file, 58,474 bytes, 830 lines)
+- investkit-hero.webp — hero photo (golden-hour desk, growth chart, coins, piggy bank)
+- investkit-flatlay.webp — flat-lay photo (rupee coins, calculator, budget notebook, filter coffee)
+- README.md — features, maths, context, honest note
+- qa-test.js — 76 headless jsdom assertions (all passing)
+- favicon.svg — bronze ₹ coin
+- .nojekyll — GitHub Pages marker
+- LICENSE — MIT
+- MANIFEST.txt — this file
+- 404.html — not-found page
+- robots.txt — crawler file
+
+QA: 76/76 jsdom assertions pass; node --check clean; zero uncaught JS errors.

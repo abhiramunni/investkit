@@ -630,3 +630,52 @@ function drawWaitChart(){
   ctx.beginPath();ctx.moveTo(x(0),y(0));
   for(var m=1;m<=months;m++){ctx.lineTo(x(m),y(sipFV(5000,m,12)))}
   ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();
+  if(fill){ctx.lineTo(x(months),y(0));ctx.lineTo(x(0),y(0));ctx.closePath();ctx.fillStyle='rgba(232,163,61,.12)';ctx.fill()}
+ }
+ line(180,'#b07d3c',true);
+ ctx.beginPath();ctx.moveTo(x(60),y(0));
+ for(var m2=1;m2<=120;m2++){ctx.lineTo(x(60+m2),y(sipFV(5000,m2,12)))}
+ ctx.strokeStyle='#c05b2e';ctx.lineWidth=3;ctx.setLineDash([7,5]);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#2a1f16';ctx.font='bold 13px Inter, sans-serif';
+ ctx.fillText('Start now',x(150)-10,y(sipFV(5000,150,12))-12);
+ ctx.fillStyle='#c05b2e';ctx.fillText('Start 5 yrs late',x(96),y(sipFV(5000,60,12))-12);
+}
+$('#sipAmt').addEventListener('input',function(){state.sipAmt=clamp(+this.value||500,100,10000000);save();renderCalc()});
+$('#sipYears').addEventListener('input',function(){state.sipYears=+this.value;save();renderCalc()});
+$('#sipReturn').addEventListener('input',function(){state.sipReturn=+this.value;save();renderCalc()});
+$('#sipStepup').addEventListener('change',function(){state.sipStepup=this.checked;save();renderCalc()});
+/* ---------- compare ---------- */
+function renderCompare(){
+ var total=state.cmpTotal,years=state.cmpYears,ret=state.cmpReturn;
+ $('#cmpYearsVal').textContent=years+(years===1?' yr':' yrs');
+ $('#cmpReturnVal').textContent=ret+'% a year';
+ var months=years*12;
+ var lump=lumpFV(total,years,ret);
+ var monthly=total/months;
+ var sip=sipFV(monthly,months,ret);
+ $('#cmpLump').textContent=fmt(lump);
+ $('#cmpSip').textContent=fmt(sip);
+ $('#cmpLumpGain').textContent=fmt(lump-total);
+ $('#cmpSipGain').textContent=fmt(sip-total);
+ var diff=Math.abs(lump-sip);
+ $('#cmpVerdict').textContent=lump>=sip?('Lump sum wins here by '+fmt(diff)+' — because all the money works for the full '+years+' years. But if the market falls 20% the month after you invest, the lump sum feels it all at once. Most first-timers start with a SIP.'):('SIP wins here by '+fmt(diff)+'. Spreading the money out bought more units in the dips. Either way, the habit matters more than the method.');
+}
+$('#cmpTotal').addEventListener('input',function(){state.cmpTotal=clamp(+this.value||0,10000,100000000);save();renderCompare()});
+$('#cmpYears').addEventListener('input',function(){state.cmpYears=+this.value;save();renderCompare()});
+$('#cmpReturn').addEventListener('input',function(){state.cmpReturn=+this.value;save();renderCompare()});
+/* ---------- funds ---------- */
+function renderFunds(){
+ $('#fundGrid').innerHTML=FUNDS.map(function(f,i){
+  return '<div class="fund"><div style="display:flex;justify-content:space-between;align-items:center"><h3>'+esc(f.name)+'</h3><span class="pill '+(f.risk<=2?'green':f.risk<=3?'amber':'red')+'">Risk '+f.risk+'/5</span></div>'
+  +'<div class="ret">'+esc(f.range)+'</div><p style="color:var(--ink2);font-size:14.5px">'+esc(f.desc)+'</p>'
+  +'<div class="bar-row"><span>Best for: '+esc(f.horizon)+'</span><span>'+f.ret+'% assumed</span></div>'
+  +'<div class="meter"><i style="width:'+(f.ret/15*100)+'%"></i></div>'
+  +'<button class="btn line sm" type="button" data-ret="'+f.ret+'" data-name="'+esc(f.name)+'">Use '+f.ret+'% in calculator</button></div>';
+ }).join('');
+ $all('#fundGrid .btn').forEach(function(b){b.addEventListener('click',function(){
+  state.sipReturn=+b.getAttribute('data-ret');$('#sipReturn').value=state.sipReturn;save();renderCalc();toast(b.getAttribute('data-name')+' — calculator set to '+state.sipReturn+'%');safeScroll($('#calc'));
+ })});
+}
+/* ---------- quiz ---------- */
+var quizCur=0;
+function renderQuiz(){

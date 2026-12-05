@@ -518,3 +518,45 @@ var introTimer=setTimeout(hideIntro,3800);
 try{if(localStorage.getItem(KEY+'-visited')){clearTimeout(introTimer);introTimer=setTimeout(hideIntro,900)}}catch(e){}
 try{localStorage.setItem(KEY+'-visited','1')}catch(e){}
 $('#introSkip').addEventListener('click',function(){clearTimeout(introTimer);hideIntro()});
+intro.addEventListener('click',function(e){if(e.target===intro){clearTimeout(introTimer);hideIntro()}});
+/* ---------- coach ---------- */
+var coachSteps=[
+ {t:'Welcome to InvestKit',x:'Three quick stops, then the desk is yours.'},
+ {t:'1 · Pick a goal',x:'Tap a goal card and InvestKit tells you the monthly SIP it needs — at a return you can change.'},
+ {t:'2 · Run the numbers',x:'The calculator, the waiting chart and the lump-sum comparison all use the same honest maths.'},
+ {t:'3 · Keep your SIP book',x:'Log the SIPs you actually run. Everything is saved on this device only — no account, no server.'}
+];
+var coachIdx=0;
+function showCoach(){coachIdx=0;renderCoach();$('#coach').classList.add('show')}
+function renderCoach(){var s=coachSteps[coachIdx];$('#coachTitle').textContent=s.t;$('#coachText').textContent=s.x;$('#coachNext').textContent=coachIdx===coachSteps.length-1?'Start planning':'Next';$all('.coach-dots i').forEach(function(d,i){d.classList.toggle('on',i<=coachIdx)})}
+$('#coachNext').addEventListener('click',function(){if(coachIdx<coachSteps.length-1){coachIdx++;renderCoach()}else{state.seenCoach=true;save();$('#coach').classList.remove('show')}});
+$('#coachSkip').addEventListener('click',function(){state.seenCoach=true;save();$('#coach').classList.remove('show')});
+$('#replayTour').addEventListener('click',function(){showCoach()});
+/* ---------- goal planner ---------- */
+function renderGoalChips(){
+ $('#goalChips').innerHTML=GOALS.map(function(g,i){return '<button type="button" class="chip'+(state.goalIdx===i?' on':'')+'" data-i="'+i+'">'+esc(g.name)+'</button>'}).join('');
+ $all('#goalChips .chip').forEach(function(c){c.addEventListener('click',function(){var i=+c.getAttribute('data-i');state.goalIdx=i;state.goalTarget=GOALS[i].target;state.goalYears=GOALS[i].years;$('#goalTarget').value=GOALS[i].target;$('#goalYears').value=GOALS[i].years;save();renderGoalChips();renderGoal()})});
+}
+function renderGoal(){
+ var g=GOALS[state.goalIdx];
+ var target=state.goalTarget,years=state.goalYears,ret=state.goalReturn;
+ $('#goalYearsVal').textContent=years+(years===1?' yr':' yrs');
+ $('#goalReturnVal').textContent=ret+'% a year';
+ $('#goalNamePill').textContent=g.name;
+ var months=years*12;
+ var p=sipNeeded(target,months,ret);
+ $('#goalSip').textContent=fmt(p);
+ $('#goalSipLine').textContent='to reach '+fmt(target)+' in '+years+(years===1?' year':' years')+' at '+ret+'% a year.';
+ var invested=Math.round(p)*months;
+ $('#goalInvested').textContent=fmt(invested);
+ $('#goalGains').textContent=fmt(target-invested);
+ $('#goalAt10').textContent=fmt(sipNeeded(target,months,10))+' / mo';
+ $('#goalAt8').textContent=fmt(sipNeeded(target,months,8))+' / mo';
+ if(months>12){$('#goalLate').textContent=fmt(sipNeeded(target,months-12,ret))+' / mo'}else{$('#goalLate').textContent='— start now'}
+ var income=45000;
+ var share=Math.round(p/income*100);
+ $('#goalFeasible').textContent=p<=income*0.3?('That is about '+share+'% of a ₹45,000 monthly income — a realistic first SIP.'):('That is about '+share+'% of a ₹45,000 monthly income — steep for a first SIP. Stretch the date or lower the target.');
+}
+$('#goalTarget').addEventListener('input',function(){state.goalTarget=clamp(+this.value||0,1000,100000000);save();renderGoal()});
+$('#goalYears').addEventListener('input',function(){state.goalYears=+this.value;save();renderGoal()});
+$('#goalReturn').addEventListener('input',function(){state.goalReturn=+this.value;save();renderGoal()});

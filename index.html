@@ -704,7 +704,7 @@ function renderQuizResult(){
  $('#quizProfile').textContent=prof+' · '+score+'/15';
  $('#quizProfileLine').textContent=line;
  $('#quizMix').innerHTML=mix.map(function(m){
-  return '<div class="bar-row"><span>'+esc(m[0])+'</span><span>'+m[1]+'%</span></div><div class="bar-track"><i style="width:'+m[1]+'%""></i></div>'
+  return '<div class="bar-row"><span>'+esc(m[0])+'</span><span>'+m[1]+'%</span></div><div class="bar-track"><i style="width:'+m[1]+'%"></i></div>';
  }).join('');
 }
 $('#quizNext').addEventListener('click',function(){

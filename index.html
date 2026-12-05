@@ -279,3 +279,56 @@ canvas{width:100%;height:auto;display:block}
         <div class="kv" style="margin-top:14px"><span>Without step-up</span><b id="sipNoStep">₹11,61,695</b></div>
         <div class="kv"><span>With step-up (+10%/yr)</span><b id="sipWithStep">₹16,39,933</b></div>
         <div class="kv"><span>Same money in an FD at 7%</span><b id="sipFd">₹8,70,472</b></div>
+        <p class="hint">FD figure: same ₹5,000 a month, 7% a year, monthly compounding. FDs are safer and taxable; SIPs are market-linked.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3 style="font-size:21px">The cost of waiting</h3>
+      <p class="hint" style="margin-bottom:12px">Same ₹5,000 a month at 12%, 15-year horizon. Start now, or start 5 years late — the gap is the price of waiting.</p>
+      <canvas id="waitChart" width="980" height="300"></canvas>
+      <div class="stat-row">
+        <div class="stat"><div class="l">Start now — 15 yrs</div><div class="v" id="waitNow">₹25,22,880</div></div>
+        <div class="stat"><div class="l">Start 5 yrs late — 10 yrs</div><div class="v" id="waitLate">₹11,61,695</div></div>
+        <div class="stat"><div class="l">Waiting costs you</div><div class="v" id="waitGap" style="color:var(--terra)">₹13,61,185</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="sec-kicker"><span class="n">03</span> · Lump sum vs SIP</div>
+    <h2 class="sec">One big payment, or a little every month?</h2>
+    <p class="sec-sub">Same total money, two very different journeys. A lump sum invests everything on day one; a SIP spreads it out and smooths the bumps.</p>
+    <div class="grid2">
+      <div class="card">
+        <label class="fl" for="cmpTotal">Total money you have (₹)</label>
+        <input type="number" id="cmpTotal" min="10000" step="10000" value="600000">
+        <label class="fl" for="cmpYears">Years invested: <span class="range-val" id="cmpYearsVal">10 yrs</span></label>
+        <input type="range" id="cmpYears" min="1" max="20" step="1" value="10">
+        <label class="fl" for="cmpReturn">Expected return: <span class="range-val" id="cmpReturnVal">12% a year</span></label>
+        <input type="range" id="cmpReturn" min="6" max="15" step="1" value="12">
+        <p class="hint">The SIP column invests the same total as ₹5,000 a month (₹6,00,000 ÷ 120 months).</p>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th></th><th>Lump sum</th><th>SIP</th></tr></thead>
+          <tbody>
+            <tr><td>Final value</td><td><b id="cmpLump">₹18,63,509</b></td><td><b id="cmpSip">₹11,61,695</b></td></tr>
+            <tr><td>Growth</td><td id="cmpLumpGain">₹12,63,509</td><td id="cmpSipGain">₹5,61,695</td></tr>
+            <tr><td>Best when</td><td>Markets rise steadily</td><td>Markets wobble and dip</td></tr>
+            <tr><td>Risk</td><td>All of it, day one</td><td>Spread across months</td></tr>
+          </tbody>
+        </table>
+        <p class="hint" style="margin-top:12px" id="cmpVerdict">Lump sum wins here by ₹7,01,814 — because all the money works for the full 10 years. But if the market falls 20% the month after you invest, the lump sum feels it all at once. Most first-timers start with a SIP.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="funds">
+    <div class="sec-kicker"><span class="n">04</span> · Know your funds</div>
+    <h2 class="sec">Five fund types, in plain words.</h2>
+    <p class="sec-sub">Return ranges are indicative long-run ballparks, not promises. Risk is shown on a 1–5 scale. Tap a card to set the calculator to that return.</p>
+    <div class="grid3" id="fundGrid"></div>
+  </section>
+
+  <section id="quiz">
+    <div class="sec-kicker"><span class="n">05</span> · Risk check</div>

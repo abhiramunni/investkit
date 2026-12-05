@@ -726,3 +726,64 @@ function renderStarter(){
  }).join('');
  START_FUNDS.forEach(function(f,i){
   $('#mix'+i).addEventListener('input',function(){
+   var v=+this.value;var others=[0,1,2].filter(function(j){return j!==i});
+   var rest=100-v;
+   var o1=state.startMix[others[0]],o2=state.startMix[others[1]],sum=o1+o2||1;
+   state.startMix[others[0]]=Math.round(rest*o1/sum/5)*5;
+   state.startMix[others[1]]=100-v-state.startMix[others[0]];
+   state.startMix[i]=v;
+   save();renderStarter();
+  });
+ });
+ $('#startTotal').textContent=fmt(amt)+' / mo';
+ $('#startList').innerHTML=START_FUNDS.map(function(f,i){
+  var a=Math.round(amt*mix[i]/100);
+  return '<div class="kv"><span><span class="dot" style="background:'+f.color+';display:inline-block;margin-right:8px"></span>'+esc(f.name)+'<br><span style="font-size:13px;color:var(--muted)">'+esc(f.why)+'</span></span><b>'+fmt(a)+' · '+mix[i]+'%</b></div>';
+ }).join('');
+ $('#startProj').textContent=fmt(sipFV(amt,120,12));
+}
+$('#startAmt').addEventListener('input',function(){state.startAmt=clamp(+this.value||500,500,1000000);save();renderStarter()});
+$('#startAddSip').addEventListener('click',function(){
+ var amt=state.startAmt;
+ state.sips.push({name:'Starter plan (3 funds)',amt:amt,start:todayStr(),sample:false});
+ save();renderBook();toast('Starter plan added — '+fmt(amt)+'/month');safeScroll($('#mysips'));
+});
+/* ---------- my SIPs book ---------- */
+function renderBook(){
+ var total=state.sips.reduce(function(s,x){return s+x.amt},0);
+ var years=state.bookYears;
+ var proj=state.sips.reduce(function(s,x){return s+sipFV(x.amt,years*12,12)},0);
+ $('#bookCount').textContent=state.sips.length;
+ $('#bookMonthly').textContent=fmt(total);
+ $('#bookProj').textContent=fmt(proj);
+ $('#bookYearsVal').textContent=years+(years===1?' yr':' yrs');
+ var today=todayStr();
+ $('#bookRows').innerHTML=state.sips.map(function(x,i){
+  var m=monthsBetween(x.start,today);
+  return '<tr><td><b>'+esc(x.name)+'</b>'+(x.sample?' <span class="pill grey">sample</span>':'')+'</td><td>'+fmt(x.amt)+'/mo</td><td>'+esc(x.start)+'</td><td>'+m+' mo</td><td><button type="button" class="btn line sm" data-del="'+i+'">Remove</button></td></tr>';
+ }).join('')||'<tr><td colspan="5" style="color:var(--muted)">No SIPs yet — add your first one above.</td></tr>';
+ $all('#bookRows [data-del]').forEach(function(b){b.addEventListener('click',function(){
+  var nm=state.sips[+b.getAttribute('data-del')].name;
+  state.sips.splice(+b.getAttribute('data-del'),1);save();renderBook();toast('Removed '+nm);
+ })});
+}
+$('#bookYears').addEventListener('input',function(){state.bookYears=+this.value;save();renderBook()});
+$('#addSipBtn').addEventListener('click',function(){
+ var name=$('#newSipName').value.trim(),amt=+$('#newSipAmt').value,date=$('#newSipDate').value;
+ if(!name){toast('Give the SIP a name first');return}
+ if(!amt||amt<100){toast('Monthly amount must be at least ₹100');return}
+ if(!date){toast('Pick a start date');return}
+ state.sips.push({name:name,amt:amt,start:date,sample:false});
+ save();renderBook();
+ $('#newSipName').value='';$('#newSipAmt').value='';
+ toast('Added '+name+' — '+fmt(amt)+'/month');
+});
+/* ---------- guides ---------- */
+function renderGuides(){
+ $('#guideGrid').innerHTML=GUIDES.map(function(g){return '<div class="guide"><h3>'+esc(g.t)+'</h3><p>'+esc(g.b)+'</p></div>'}).join('');
+}
+/* ---------- settings ---------- */
+$('#copySummary').addEventListener('click',function(){
+ var g=GOALS[state.goalIdx];
+ var total=state.sips.reduce(function(s,x){return s+x.amt},0);
+ var txt='My InvestKit plan — '+todayStr()+'\n'

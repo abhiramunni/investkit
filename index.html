@@ -237,3 +237,45 @@ canvas{width:100%;height:auto;display:block}
         <div class="big" style="margin-top:12px"><span id="goalSip">₹5,506</span> <small>/ month</small></div>
         <p class="hint" id="goalSipLine">to reach ₹1,50,000 in 2 years at 12% a year.</p>
         <div class="stat-row">
+          <div class="stat"><div class="l">You will put in</div><div class="v" id="goalInvested">₹1,32,144</div></div>
+          <div class="stat"><div class="l">Growth adds</div><div class="v" id="goalGains">₹17,856</div></div>
+        </div>
+        <div class="kv" style="margin-top:14px"><span>At 10% a year it would need</span><b id="goalAt10">₹5,625 / mo</b></div>
+        <div class="kv"><span>At 8% a year it would need</span><b id="goalAt8">₹5,746 / mo</b></div>
+        <div class="kv"><span>If you start 1 year late</span><b id="goalLate">₹11,710 / mo</b></div>
+        <p class="hint" id="goalFeasible">That is about 12% of a ₹45,000 monthly income — a realistic first SIP.</p>
+        <button class="btn dark" id="goalAddSip" type="button" style="margin-top:16px">Add this as a SIP in My SIPs</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="calc">
+    <div class="sec-kicker"><span class="n">02</span> · SIP calculator</div>
+    <h2 class="sec">What does a monthly SIP become?</h2>
+    <p class="sec-sub">Type any monthly amount. The chart grows it month by month, and the step-up switch shows what raising it 10% every year does.</p>
+    <div class="grid2">
+      <div class="card">
+        <label class="fl" for="sipAmt">Monthly SIP (₹)</label>
+        <input type="number" id="sipAmt" min="500" step="500" value="5000">
+        <label class="fl" for="sipYears">For how many years: <span class="range-val" id="sipYearsVal">10 yrs</span></label>
+        <input type="range" id="sipYears" min="1" max="30" step="1" value="10">
+        <label class="fl" for="sipReturn">Expected return: <span class="range-val" id="sipReturnVal">12% a year</span></label>
+        <input type="range" id="sipReturn" min="6" max="15" step="1" value="12">
+        <label class="fl" style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="sipStepup" style="width:20px;height:20px;accent-color:#b07d3c"> Step up 10% every year <span class="pill green">recommended</span></label>
+        <p class="hint">A step-up matches your SIP to your salary growth. Most apps and fund houses offer it in one tap.</p>
+        <div class="note"><b>Hand-checked:</b> ₹5,000 a month for 10 years at 12% becomes <b>₹11,61,695</b> — you put in ₹6,00,000 and growth adds ₹5,61,695.</div>
+      </div>
+      <div class="card">
+        <div class="pill green">Projected value</div>
+        <div class="big" style="margin-top:10px" id="sipTotal">₹11,61,695</div>
+        <div class="donut-wrap" style="margin-top:16px">
+          <svg id="sipDonut" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Invested versus growth donut chart"></svg>
+          <div class="legend">
+            <div><span class="dot" style="background:#b07d3c"></span> You put in <b id="sipInvLeg">₹6,00,000</b></div>
+            <div><span class="dot" style="background:#e8a33d"></span> Growth adds <b id="sipGainLeg">₹5,61,695</b></div>
+            <div><span class="dot" style="background:#c05b2e"></span> Step-up extra <b id="sipStepLeg">₹0</b></div>
+          </div>
+        </div>
+        <div class="kv" style="margin-top:14px"><span>Without step-up</span><b id="sipNoStep">₹11,61,695</b></div>
+        <div class="kv"><span>With step-up (+10%/yr)</span><b id="sipWithStep">₹16,39,933</b></div>
+        <div class="kv"><span>Same money in an FD at 7%</span><b id="sipFd">₹8,70,472</b></div>

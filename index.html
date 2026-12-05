@@ -437,3 +437,43 @@ canvas{width:100%;height:auto;display:block}
 
   <footer>
     <div class="disc"><b>Honest note:</b> InvestKit is a learning calculator, not investment advice. All returns shown are assumptions (6–15% a year) for illustration — mutual funds are subject to market risks, and past performance does not guarantee future returns. Fund names in samples are generic types, not recommendations. Read all scheme-related documents carefully before investing. Figures verified 5 Dec 2026: RBI repo 6.00% (hiked 50 bps, 4 Dec 2026); 1-year FDs around 7% (indicative); CPI inflation about 5.3%.</div>
+    <p>InvestKit · Built as a single file. Your data never leaves your browser. · <a href="#top">Back to top</a></p>
+  </footer>
+</main>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+'use strict';
+/* ---------- helpers ---------- */
+function $(s){return document.querySelector(s)}
+function $all(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function fmtNum(n){return Math.round(n).toLocaleString('en-IN')}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function sipFV(p,months,annual){var i=annual/100/12;if(i===0)return p*months;return p*((Math.pow(1+i,months)-1)/i)*(1+i)}
+function sipNeeded(target,months,annual){var i=annual/100/12;if(i===0)return target/months;return target*i/(((Math.pow(1+i,months)-1))*(1+i))}
+function lumpFV(p,years,annual){return p*Math.pow(1+annual/100,years)}
+function stepupFV(p,years,annual,step){var total=0,cur=p;for(var y=0;y<years;y++){total+=sipFV(cur,12,annual)*Math.pow(1+annual/100,(years-y-1));cur*=1+step/100}return total}
+function monthsBetween(a,b){var d1=new Date(a+'T00:00:00'),d2=new Date(b+'T00:00:00');return Math.max(0,(d2.getFullYear()-d1.getFullYear())*12+(d2.getMonth()-d1.getMonth())+((d2.getDate()>=d1.getDate())?0:0))}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function safeScroll(el){try{if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+var toastTimer=null;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2600)}
+var raf=function(fn){if(typeof requestAnimationFrame==='function'){requestAnimationFrame(fn)}else{setTimeout(fn,16)}};
+/* ---------- state ---------- */
+var KEY='investkit-v1';
+var GOALS=[
+ {name:'Emergency fund',target:150000,years:2},
+ {name:'New laptop',target:80000,years:1},
+ {name:'Ooty trip 2027',target:33000,years:1},
+ {name:'A bike',target:150000,years:3},
+ {name:'House down payment',target:1000000,years:5},
+ {name:'Custom goal',target:200000,years:3}
+];
+var FUNDS=[
+ {name:'Index fund',ret:12,risk:3,horizon:'5+ years',desc:'Buys the whole market (e.g. Nifty 50) instead of picking stocks. Lowest cost, no star-manager risk.',range:'10–13% a year, long run'},
+ {name:'Flexi-cap fund',ret:12,risk:4,horizon:'5+ years',desc:'A manager moves money between big, mid and small companies as conditions change. The all-rounder.',range:'11–14% a year, long run'},
+ {name:'Large-cap fund',ret:11,risk:3,horizon:'5+ years',desc:'Only the biggest, steadiest companies. Slower in booms, calmer in crashes.',range:'10–12% a year, long run'},
+ {name:'ELSS (tax saver)',ret:12,risk:4,horizon:'3+ years',desc:'Saves tax under 80C (up to ₹1.5 lakh a year) but locks your money for 3 years. Shortest lock-in of any tax saver.',range:'11–13% a year, long run'},
+ {name:'Liquid / debt fund',ret:7,risk:1,horizon:'Weeks–1 year',desc:'Parks money safely for a near goal — better than a savings account, steadier than equity.',range:'6–7.5% a year'},
